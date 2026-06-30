@@ -1,0 +1,30 @@
+num1 = input("Enter first number: ")
+num2 = input("Enter second number: ")
+
+if num1.replace('.', '', 1).isdigit() and num2.replace('.', '', 1).isdigit():
+    num1 = float(num1)
+    num2 = float(num2)
+
+    print("\n--- Calculator Menu ---")
+    print("1. Addition (+)")
+    print("2. Subtraction (-)")
+    print("3. Multiplication (×)")
+    print("4. Division (÷)")
+
+    choice = input("Choose an operation (1-4): ")
+
+    if choice == "1":
+        print(f"Result: {num1 + num2}")
+    elif choice == "2":
+        print(f"Result: {num1 - num2}")
+    elif choice == "3":
+        print(f"Result: {num1 * num2}")
+    elif choice == "4":
+        if num2 == 0:
+            print("Error: Division by zero is not allowed.")
+        else:
+            print(f"Result: {num1 / num2}")
+    else:
+        print("Invalid choice.")
+else:
+    print("Invalid input. Please enter numeric values.")

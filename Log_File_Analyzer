@@ -1,0 +1,29 @@
+import re
+
+def log_generator(filename):
+    with open(filename, "r") as f:
+        for line in f:
+            yield line.strip()
+
+def analyze_logs(filename, output_file):
+    error_pattern = re.compile(r"
+
+\[(.*?)\]
+
+\s+ERROR\s+(\d+)\s+IP:(\d+\.\d+\.\d+\.\d+)")
+    summary = {}
+
+    for line in log_generator(filename):
+        match = error_pattern.search(line)
+        if match:
+            timestamp, code, ip = match.groups()
+            summary[code] = summary.get(code, 0) + 1
+
+    with open(output_file, "w") as f:
+        f.write("--- Log Summary ---\n")
+        for code, count in summary.items():
+            f.write(f"Error Code {code}: {count} occurrences\n")
+
+# Demo (assumes server.log exists)
+analyze_logs("server.log", "log_summary.txt")
+print("Log summary saved to log_summary.txt")

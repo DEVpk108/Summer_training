@@ -1,0 +1,43 @@
+import re
+
+class Account:
+    def __init__(self, acc_number, balance=0):
+        if not re.match(r"^[A-Z]{2}\d{6}$", acc_number):
+            raise ValueError("Invalid account number format (e.g., AB123456).")
+        self.__balance = balance
+        self.acc_number = acc_number
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def get_balance(self):
+        return self.__balance
+
+    def withdraw(self, amount):
+        raise NotImplementedError("Withdraw must be implemented in subclasses.")
+
+class SavingsAccount(Account):
+    def withdraw(self, amount):
+        if amount > self.get_balance():
+            print("Insufficient funds in Savings Account.")
+        else:
+            self.deposit(-amount)
+            print(f"Withdrawn {amount} from Savings Account.")
+
+class CurrentAccount(Account):
+    def withdraw(self, amount):
+        # Allow overdraft up to -500
+        if self.get_balance() - amount < -500:
+            print("Overdraft limit reached in Current Account.")
+        else:
+            self.deposit(-amount)
+            print(f"Withdrawn {amount} from Current Account.")
+
+# Demo
+s = SavingsAccount("AB123456", 1000)
+s.withdraw(200)
+print("Balance:", s.get_balance())
+
+c = CurrentAccount("CD654321", 500)
+c.withdraw(900)
+print("Balance:", c.get_balance())

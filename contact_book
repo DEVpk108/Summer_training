@@ -1,0 +1,68 @@
+contacts = {}
+numbers = set()
+
+while True:
+    print("\n--- Contact Book Menu ---")
+    print("1. Add Contact")
+    print("2. Search Contact")
+    print("3. Update Contact")
+    print("4. Delete Contact")
+    print("5. View All Contacts")
+    print("6. Exit")
+
+    choice = input("Choose an option (1-6): ")
+
+    if choice == "1":
+        name = input("Enter contact name: ")
+        number = input("Enter phone number: ")
+        if number in numbers:
+            print("Duplicate number detected. Contact not added.")
+        else:
+            contacts[name] = number
+            numbers.add(number)
+            print("Contact added successfully.")
+
+    elif choice == "2":
+        name = input("Enter name to search: ")
+        if name in contacts:
+            print(f"{name}: {contacts[name]}")
+        else:
+            print("Contact not found.")
+
+    elif choice == "3":
+        name = input("Enter name to update: ")
+        if name in contacts:
+            new_number = input("Enter new phone number: ")
+            if new_number in numbers:
+                print("Duplicate number detected. Update failed.")
+            else:
+                numbers.discard(contacts[name])
+                contacts[name] = new_number
+                numbers.add(new_number)
+                print("Contact updated successfully.")
+        else:
+            print("Contact not found.")
+
+    elif choice == "4":
+        name = input("Enter name to delete: ")
+        if name in contacts:
+            numbers.discard(contacts[name])
+            del contacts[name]
+            print("Contact deleted successfully.")
+        else:
+            print("Contact not found.")
+
+    elif choice == "5":
+        if contacts:
+            print("\n--- All Contacts ---")
+            for name, number in contacts.items():
+                print(f"{name}: {number}")
+        else:
+            print("No contacts available.")
+
+    elif choice == "6":
+        print("Exiting Contact Book. Goodbye!")
+        break
+
+    else:
+        print("Invalid choice. Please try again.")

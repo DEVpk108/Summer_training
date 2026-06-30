@@ -1,0 +1,40 @@
+def log_salary(func):
+    def wrapper(*args, **kwargs):
+        result = func(*args, **kwargs)
+        with open("salary_log.txt", "a") as f:
+            f.write(f"Salary computed: {result}\n")
+        return result
+    return wrapper
+
+class Employee:
+    def __init__(self, name):
+        self.name = name
+
+    def calculate_salary(self):
+        raise NotImplementedError
+
+class FullTimeEmployee(Employee):
+    def __init__(self, name, monthly_salary):
+        super().__init__(name)
+        self.monthly_salary = monthly_salary
+
+    @log_salary
+    def calculate_salary(self):
+        return self.monthly_salary
+
+class PartTimeEmployee(Employee):
+    def __init__(self, name, hourly_rate, hours_worked):
+        super().__init__(name)
+        self.hourly_rate = hourly_rate
+        self.hours_worked = hours_worked
+
+    @log_salary
+    def calculate_salary(self):
+        return self.hourly_rate * self.hours_worked
+
+# Demo
+f = FullTimeEmployee("Ravi", 50000)
+p = PartTimeEmployee("Meena", 500, 40)
+
+print(f"{f.name} Salary:", f.calculate_salary())
+print(f"{p.name} Salary:", p.calculate_salary())

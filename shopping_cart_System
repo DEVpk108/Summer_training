@@ -1,0 +1,60 @@
+cart = []
+categories = set()
+prices = {}
+
+while True:
+    print("\n--- Shopping Cart Menu ---")
+    print("1. Add Item")
+    print("2. Remove Item")
+    print("3. View Cart")
+    print("4. View Categories")
+    print("5. Compute Total Bill")
+    print("6. Exit")
+
+    choice = input("Choose an option (1-6): ")
+
+    if choice == "1":
+        item = input("Enter item name: ")
+        category = input("Enter item category: ")
+        price = float(input("Enter item price: "))
+
+        cart.append(item)
+        categories.add(category)
+        prices[item] = price
+        print(f"{item} added successfully.")
+
+    elif choice == "2":
+        item = input("Enter item name to remove: ")
+        if item in cart:
+            cart.remove(item)
+            prices.pop(item, None)
+            print(f"{item} removed successfully.")
+        else:
+            print("Item not found in cart.")
+
+    elif choice == "3":
+        if cart:
+            print("\n--- Items in Cart ---")
+            for item in cart:
+                print(f"{item}: ₹{prices[item]}")
+        else:
+            print("Cart is empty.")
+
+    elif choice == "4":
+        if categories:
+            print("\n--- Unique Categories ---")
+            for category in categories:
+                print(category)
+        else:
+            print("No categories yet.")
+
+    elif choice == "5":
+        total = sum(prices.values())
+        print(f"Total Bill: ₹{total}")
+
+    elif choice == "6":
+        print("Exiting Shopping Cart. Goodbye!")
+        break
+
+    else:
+        print("Invalid choice. Please try again.")

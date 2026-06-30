@@ -1,0 +1,44 @@
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def __str__(self):
+        return f"Name: {self.name}"
+
+class Student(Person):
+    def __init__(self, name, student_id):
+        super().__init__(name)
+        self.student_id = student_id
+
+    def __str__(self):
+        return f"Student {self.name}, ID: {self.student_id}"
+
+class Teacher(Person):
+    def __init__(self, name, subject):
+        super().__init__(name)
+        self.subject = subject
+
+    def __str__(self):
+        return f"Teacher {self.name}, Subject: {self.subject}"
+
+class Course:
+    def __init__(self, title, teacher):
+        self.title = title
+        self.teacher = teacher
+        self.students = []
+
+    def add_student(self, student):
+        self.students.append(student)
+
+    def __str__(self):
+        return f"Course: {self.title}, Teacher: {self.teacher.name}, Students: {[s.name for s in self.students]}"
+
+# File storage
+course = Course("Math", Teacher("Dr. Sharma", "Mathematics"))
+course.add_student(Student("Ujjwal", "S101"))
+course.add_student(Student("Anita", "S102"))
+
+with open("course_records.txt", "w") as f:
+    f.write(str(course))
+
+print("Course records saved to file.")

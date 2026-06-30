@@ -1,0 +1,30 @@
+import csv
+
+def compute_grade(marks):
+    if marks >= 90:
+        return "A"
+    elif marks >= 75:
+        return "B"
+    elif marks >= 60:
+        return "C"
+    elif marks >= 40:
+        return "D"
+    else:
+        return "F"
+
+students = []
+with open("students.csv", "r") as infile:
+    reader = csv.DictReader(infile)
+    for row in reader:
+        marks = int(row["Marks"])
+        grade = compute_grade(marks)
+        row["Grade"] = grade
+        students.append(row)
+
+with open("students_with_grades.csv", "w", newline="") as outfile:
+    fieldnames = ["Name", "Marks", "Grade"]
+    writer = csv.DictWriter(outfile, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerows(students)
+
+print("Grades computed and saved to students_with_grades.csv")

@@ -1,0 +1,38 @@
+def log_expense(category, amount):
+    try:
+        amount = float(amount)
+        with open("expenses.txt", "a") as f:
+            f.write(f"{category},{amount}\n")
+        print("Expense logged successfully.")
+    except ValueError:
+        print("Invalid amount. Please enter a number.")
+
+def summarize_expenses():
+    summary = {}
+    try:
+        with open("expenses.txt", "r") as f:
+            for line in f:
+                category, amount = line.strip().split(",")
+                amount = float(amount)
+                summary[category] = summary.get(category, 0) + amount
+        print("\n--- Expense Summary ---")
+        for category, total in summary.items():
+            print(f"{category}: ₹{total}")
+    except FileNotFoundError:
+        print("No expenses logged yet.")
+
+while True:
+    print("\n1. Log Expense\n2. Summarize Expenses\n3. Exit")
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        cat = input("Enter category: ")
+        amt = input("Enter amount: ")
+        log_expense(cat, amt)
+    elif choice == "2":
+        summarize_expenses()
+    elif choice == "3":
+        break
+    else:
+        print("Invalid choice.")
+
